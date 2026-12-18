@@ -1,7 +1,9 @@
 name: Release
+# manifest.json の version が新しくなったら、その番号でリリースを作る（BRAT はリリースの main.js・manifest.json・styles.css を読む）
 on:
   push:
-    tags: ["*"]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -9,7 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create release with plugin files
+      - name: Create release for the manifest version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" main.js manifest.json styles.css vision.js --title "${GITHUB_REF_NAME}" --notes "Assets: main.js, manifest.json, styles.css, vision.js (macOS only)."
+        run: |
+          V=$(jq -r .version manifest.json)
+          if gh release view "$V" >/dev/null 2>&1; then echo "release $V exists"; exit 0; fi
+          gh release create "$V" main.js manifest.json styles.css vision.js --target "$GITHUB_SHA" --title "$V" --notes "Assets: main.js, manifest.json, styles.css, vision.js (macOS only)."
