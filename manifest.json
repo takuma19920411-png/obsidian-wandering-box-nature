@@ -1,0 +1,9 @@
+{
+  "id": "wandering-box-nature",
+  "name": "Wandering Box & Nature Corner",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "A small blue police box that wanders in the file list, time-of-day tints, and a daily photo of a seasonal plant, butterfly/moth or its food plant blended into the corner of the note (Japanese species).",
+  "author": "Claude (for a private vault)",
+  "isDesktopOnly": true
+}

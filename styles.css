@@ -1,0 +1,247 @@
+/* Wandering Box & Nature Corner — styles (MIT License). Obsidianはこのファイルを自動で読み込む */
+
+/* ポリスボックスの絵（ランプと本体の2枚、明るい表示／暗い表示） */
+
+body.theme-light { --wbn-box-body: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Crect x='25.0' y='40.0' width='70.0' height='150.0' fill='%235E7FA6'/%3E%3Crect x='23.0' y='40.0' width='74.0' height='12' fill='%2346648A'/%3E%3Cpath d='M29.0,40.0 L39.0,31.0 L81.0,31.0 L91.0,40.0Z' fill='%235E7FA6'/%3E%3Crect x='56.5' y='22.0' width='7' height='9' fill='%239FB0C4'/%3E%3Crect x='33.0' y='60.0' width='24.0' height='26' fill='%23FBF3D0' opacity='0.95'/%3E%3Crect x='33.0' y='91.0' width='24.0' height='26' fill='%2346648A' opacity='0.45'/%3E%3Crect x='33.0' y='122.0' width='24.0' height='26' fill='%2346648A' opacity='0.45'/%3E%3Crect x='33.0' y='153.0' width='24.0' height='26' fill='%2346648A' opacity='0.45'/%3E%3Crect x='63.0' y='60.0' width='24.0' height='26' fill='%23FBF3D0' opacity='0.95'/%3E%3Crect x='63.0' y='91.0' width='24.0' height='26' fill='%2346648A' opacity='0.45'/%3E%3Crect x='63.0' y='122.0' width='24.0' height='26' fill='%2346648A' opacity='0.45'/%3E%3Crect x='63.0' y='153.0' width='24.0' height='26' fill='%2346648A' opacity='0.45'/%3E%3C/svg%3E"); --wbn-lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Ccircle cx='60' cy='26' r='30' fill='%23F5D66B' opacity='0.18'/%3E%3Ccircle cx='60' cy='26' r='14' fill='%23F5D66B' opacity='0.35'/%3E%3Crect x='56.5' y='22' width='7' height='9' fill='%23F5D66B'/%3E%3C/svg%3E"); }
+body.theme-dark { --wbn-box-body: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Crect x='25.0' y='40.0' width='70.0' height='150.0' fill='%2324467A'/%3E%3Crect x='23.0' y='40.0' width='74.0' height='12' fill='%2318315A'/%3E%3Cpath d='M29.0,40.0 L39.0,31.0 L81.0,31.0 L91.0,40.0Z' fill='%2324467A'/%3E%3Crect x='56.5' y='22.0' width='7' height='9' fill='%234A5F80'/%3E%3Crect x='33.0' y='60.0' width='24.0' height='26' fill='%23FFE9A6' opacity='0.95'/%3E%3Crect x='33.0' y='91.0' width='24.0' height='26' fill='%2318315A' opacity='0.45'/%3E%3Crect x='33.0' y='122.0' width='24.0' height='26' fill='%2318315A' opacity='0.45'/%3E%3Crect x='33.0' y='153.0' width='24.0' height='26' fill='%2318315A' opacity='0.45'/%3E%3Crect x='63.0' y='60.0' width='24.0' height='26' fill='%23FFE9A6' opacity='0.95'/%3E%3Crect x='63.0' y='91.0' width='24.0' height='26' fill='%2318315A' opacity='0.45'/%3E%3Crect x='63.0' y='122.0' width='24.0' height='26' fill='%2318315A' opacity='0.45'/%3E%3Crect x='63.0' y='153.0' width='24.0' height='26' fill='%2318315A' opacity='0.45'/%3E%3C/svg%3E"); --wbn-lamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Ccircle cx='60' cy='26' r='30' fill='%23FFF3C4' opacity='0.18'/%3E%3Ccircle cx='60' cy='26' r='14' fill='%23FFF3C4' opacity='0.35'/%3E%3Crect x='56.5' y='22' width='7' height='9' fill='%23FFF3C4'/%3E%3C/svg%3E"); }
+
+.workspace-split.mod-left-split { isolation: isolate; }
+.workspace-split.mod-left-split::before,
+.workspace-split.mod-left-split::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 30px; height: 50px;
+  left: calc(var(--wbn-box-x, 78%) - 15px); top: calc(var(--wbn-box-y, 88%) - 25px);
+  background-size: contain; background-repeat: no-repeat;
+  transform: rotate(var(--wbn-box-rot, -12deg)); transform-origin: 50% 60%;
+}
+/* 本体：ランプが光ってから、濃くなったり薄くなったりをくり返して、だんだん実体になる */
+.workspace-split.mod-left-split::before { background-image: var(--wbn-box-body); animation: wbn-box-body 7s ease-in-out 1.2s both; }
+/* ランプ：先に光って点滅し、最後は弱く灯ったまま */
+.workspace-split.mod-left-split::after  { background-image: var(--wbn-lamp);   animation: wbn-box-lamp 8.2s linear 0s both; }
+.workspace-split.mod-left-split .workspace-tabs, .workspace-split.mod-right-split .workspace-tabs,
+.workspace-split.mod-left-split .workspace-tab-header-container, .workspace-split.mod-right-split .workspace-tab-header-container,
+.workspace-split.mod-left-split .workspace-leaf, .workspace-split.mod-right-split .workspace-leaf,
+.workspace-split.mod-left-split .workspace-leaf-content, .workspace-split.mod-right-split .workspace-leaf-content,
+.workspace-split.mod-left-split .nav-files-container, .workspace-split.mod-left-split .nav-header,
+.workspace-split.mod-left-split .view-content, .workspace-split.mod-right-split .view-content,
+.workspace-split.mod-left-split .workspace-tab-container, .workspace-split.mod-right-split .workspace-tab-container {
+  background-color: transparent !important;
+}
+
+body.wbn-no-box .workspace-split.mod-left-split::before, body.wbn-no-box .workspace-split.mod-left-split::after { display: none; }
+
+/* ① 今書いている行をうすい緑でなぞる（編集中だけ） */
+.markdown-source-view.mod-cm6 .cm-line.cm-active {
+  background-color: rgba(46, 125, 79, 0.08) !important;
+  border-radius: 4px;
+  box-shadow: inset 3px 0 0 rgba(46, 125, 79, 0.35);
+}
+body.theme-dark .markdown-source-view.mod-cm6 .cm-line.cm-active { background-color: rgba(143, 211, 162, 0.08) !important; }
+
+/* ② チェックを入れた行は、静かに薄くなって小さな葉が付く */
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.markdown-rendered li.task-list-item[data-task="x"] {
+  opacity: 0.5;
+  transition: opacity 0.8s ease;
+}
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"]::after,
+.markdown-rendered li.task-list-item[data-task="x"] > p::after,
+.markdown-rendered li.task-list-item[data-task="x"]:not(:has(> p))::after {
+  content: " 🌿";
+  font-size: 0.85em;
+  animation: wbn-leaf 0.9s ease-out both;
+}
+@keyframes wbn-leaf { from { opacity: 0; } to { opacity: 1; } }
+
+/* ③ 時間帯で本文の明るさが変わる（拡張機能 wbn-tardis が 朝・昼・夕方・夜 の印を付ける。明るい表示のときだけ） */
+body.theme-light.wbn-morning { --background-primary: #FAF9F2 !important; }
+body.theme-light.wbn-evening { --background-primary: #F6EEDD !important; --background-secondary: #EAE8D8 !important; }
+body.theme-light.wbn-night   { --background-primary: #E9E6D8 !important; --background-secondary: #DCE0D0 !important; --text-normal: #18221B !important; }
+body.theme-light .workspace-leaf-content, body.theme-light .workspace-split { transition: background-color 2s ease; }
+
+/* ④ ポリスボックスの登場：開いたときにランプが点滅しながら数秒で現れる（その後は止まる） */
+@keyframes wbn-box-body {
+  0% { opacity: 0; }   12% { opacity: 0.22; } 22% { opacity: 0.05; }
+  34% { opacity: 0.42; } 44% { opacity: 0.15; } 56% { opacity: 0.62; }
+  66% { opacity: 0.35; } 78% { opacity: 0.85; } 86% { opacity: 0.65; } 100% { opacity: 1; }
+}
+@keyframes wbn-box-lamp {
+  0% { opacity: 0; } 4% { opacity: 1; } 9% { opacity: 0.1; } 14% { opacity: 1; } 19% { opacity: 0.1; }
+  24% { opacity: 1; } 30% { opacity: 0.15; } 36% { opacity: 1; } 44% { opacity: 0.2; } 52% { opacity: 1; }
+  62% { opacity: 0.25; } 72% { opacity: 0.95; } 85% { opacity: 0.4; } 100% { opacity: 0.55; }
+}
+
+body.wbn-no-activeline .markdown-source-view.mod-cm6 .cm-line.cm-active { background-color: transparent !important; box-shadow: none; }
+
+body.wbn-no-leaf .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"], body.wbn-no-leaf .markdown-rendered li.task-list-item[data-task="x"] { opacity: 1; }
+
+body.wbn-no-leaf .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"]::after, body.wbn-no-leaf .markdown-rendered li.task-list-item[data-task="x"] > p::after, body.wbn-no-leaf .markdown-rendered li.task-list-item[data-task="x"]:not(:has(> p))::after { content: none; }
+
+/* 右下の写真の層：本文の上に、クリックを素通りする透明な層として重ねる。画面幅1150px未満では出さない */
+@media (min-width: 1150px) {
+  .workspace-leaf-content[data-type="markdown"] > .view-content { position: relative; }
+  .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+    content: ""; position: absolute; pointer-events: none; z-index: 5;
+  }
+}
+
+@media (min-width: 1150px) {
+  /* 
+     */
+  .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+    inset: auto 0 0 auto !important;
+    width: 320px; height: 290px;
+    background-image: var(--wbn-flower, none) !important;
+    background-position: right bottom !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    mix-blend-mode: multiply !important;
+    border-radius: 0;
+    -webkit-mask-image: radial-gradient(ellipse 105% 100% at 100% 100%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 28%, rgba(0,0,0,0.32) 52%, rgba(0,0,0,0.08) 72%, transparent 88%);
+    mask-image: radial-gradient(ellipse 105% 100% at 100% 100%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 28%, rgba(0,0,0,0.32) 52%, rgba(0,0,0,0.08) 72%, transparent 88%);
+    opacity: 0.62; /* 14:23 少し薄く（0.8→0.7）、14:28 さらに0.62 */
+    filter: grayscale(0.55) sepia(0.3) hue-rotate(28deg) saturate(0.75) brightness(1.32) contrast(0.72);
+  }
+  body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+    mix-blend-mode: normal !important; opacity: 0.3; filter: saturate(0.6) brightness(0.8);
+  }
+}
+
+/* ===== 今日の花木の名札
+   写真の上に、植物図鑑のラベルのような縦書きの名札（漢字・カタカナ・日付）。明朝体・細い線・字間を広く */
+@media (min-width: 1150px) {
+  .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+    content: var(--wbn-flower-label, "");
+    position: absolute; right: 22px; bottom: 165px; z-index: 6; pointer-events: none;
+    writing-mode: vertical-rl;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+    font-size: 12px; letter-spacing: 0.32em; line-height: 1;
+    color: rgba(35, 70, 48, 0.62);
+    padding-top: 10px;
+    border-top: 1px solid rgba(35, 70, 48, 0.35);
+  }
+  body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content::before { color: rgba(200, 230, 205, 0.55); border-top-color: rgba(200, 230, 205, 0.3); }
+}
+
+/* ===== 今日の花木：右下の角ほど色が濃く
+   上の淡い写真に、同じ写真のカラー版を角だけ重ねる。角から離れるほど透明になり、淡い写真へなめらかにつながる */
+@media (min-width: 1150px) {
+  .workspace-leaf-content[data-type="markdown"] { position: relative; }
+  .workspace-leaf-content[data-type="markdown"]::after {
+    content: ""; position: absolute; right: 0; bottom: 0; z-index: 4; pointer-events: none;
+    width: 320px; height: 290px;
+    background-image: var(--wbn-flower, none);
+    background-position: right bottom; background-size: cover; background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 100% 100%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.3) 62%, transparent 92%);
+    mask-image: radial-gradient(ellipse 75% 70% at 100% 100%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0.3) 62%, transparent 92%);
+    filter: saturate(1.1) brightness(1.08) contrast(0.95);
+    opacity: 0.65; /* 14:23 少し薄く（0.95→0.75）、14:28 さらに0.65 */
+  }
+  body.theme-dark .workspace-leaf-content[data-type="markdown"]::after { mix-blend-mode: normal; opacity: 0.45; }
+}
+
+/* ===== タスク（蝶・蛾）とメモ（食草）の写真=====
+   
+   → 写真は横長の枠いっぱいに（ほぼ切り取らずに）置き、カルテと同じ「角から扇形ににじむ」ぼかし。角だけカラーで濃く。
+     画質を落とさないよう、色をくすませる加工はカルテより弱め */
+@media (min-width: 1150px) {
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::after,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+    inset: auto 0 0 auto !important;
+    width: 360px; height: 260px;
+    background-size: cover !important;
+    background-position: center !important;
+    -webkit-mask-image: radial-gradient(ellipse 118% 112% at 100% 100%, #000 0%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.2) 82%, transparent 100%);
+    mask-image: radial-gradient(ellipse 118% 112% at 100% 100%, #000 0%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.2) 82%, transparent 100%);
+    opacity: 0.62;
+    filter: grayscale(0.3) sepia(0.15) saturate(0.85) brightness(1.15) contrast(0.85);
+  }
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"]::after,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"]::after {
+    width: 360px; height: 260px;
+    background-size: cover; background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse 90% 85% at 100% 100%, #000 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.3) 65%, transparent 95%);
+    mask-image: radial-gradient(ellipse 90% 85% at 100% 100%, #000 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.3) 65%, transparent 95%);
+    filter: none; opacity: 0.6;
+  }
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+    bottom: 125px;
+  }
+  /* 14:16 蝶・蛾の名札：名前だけ別の列にして、珍しさで色を変える（青＝よくいる／黄＝珍しい／赤＝滅多にいない）。
+     名前と、科・季節・生息地の列は上端をそろえる */
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+    white-space: pre; line-height: 1.6; letter-spacing: 0.18em; text-orientation: upright;
+    font-size: 10px; opacity: 0.7;
+    right: 44px; height: 190px; box-sizing: border-box;
+  }
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"]::before {
+    content: var(--wbn-bug-name, "");
+    position: absolute; right: 24px; bottom: 125px; height: 190px; box-sizing: border-box; z-index: 6; pointer-events: none;
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.22em; line-height: 1; opacity: 0.75;
+    padding-top: 10px; border-top: 1px solid rgba(35, 70, 48, 0.35);
+  }
+  body.wbn-rare-1 .workspace-leaf-content[data-type="markdown"]::before { color: #3d6fa8; }
+  body.wbn-rare-2 .workspace-leaf-content[data-type="markdown"]::before { color: #c29a12; }
+  body.wbn-rare-3 .workspace-leaf-content[data-type="markdown"]::before { color: #b8443a; }
+}
+
+/* 
+   食草は1列で長いので、写真に重ならない高さに置く */
+@media (min-width: 1150px) {
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::before { bottom: 225px; }
+}
+
+/* ===== 右下の写真のにじませ方
+   カルテ・タスク・メモの3つとも同じ形：横長の枠（440x240）に写真を置き、右下の角から左上へ斜めに薄くする。
+   薄くなる境目は「左下の角と右上の角を結ぶ線」なので、下の辺が長い三角形の形に見える。上の決まりより後に書いて上書きする */
+@media (min-width: 1150px) {
+  .workspace-leaf-content[data-type="markdown"] > .view-content::after,
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::after,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+    inset: auto 0 0 auto !important;
+    width: 440px !important; height: 240px !important;
+    background-size: cover !important; background-position: right bottom !important;
+    -webkit-mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.85) 14%, rgba(0,0,0,0.55) 28%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.07) 48%, transparent 54%) !important;
+    mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.85) 14%, rgba(0,0,0,0.55) 28%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.07) 48%, transparent 54%) !important;
+  }
+  .workspace-leaf-content[data-type="markdown"]::after,
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"]::after,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"]::after {
+    width: 440px !important; height: 240px !important;
+    background-size: cover !important; background-position: right bottom !important;
+    -webkit-mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.7) 12%, rgba(0,0,0,0.3) 26%, transparent 40%) !important;
+    mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.7) 12%, rgba(0,0,0,0.3) 26%, transparent 40%) !important;
+  }
+  /* 名札は三角形の右上の先の少し上 */
+  .workspace-leaf-content[data-type="markdown"] > .view-content::before { bottom: 200px; }
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"]::before,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::before { bottom: 165px; }
+}
+
+/* */
+@media (min-width: 1150px) {
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::after,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+    -webkit-mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0.72) 36%, rgba(0,0,0,0.42) 46%, rgba(0,0,0,0.15) 55%, transparent 62%) !important;
+    mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.92) 24%, rgba(0,0,0,0.72) 36%, rgba(0,0,0,0.42) 46%, rgba(0,0,0,0.15) 55%, transparent 62%) !important;
+  }
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"]::after,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"]::after {
+    -webkit-mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.75) 18%, rgba(0,0,0,0.35) 34%, transparent 48%) !important;
+    mask-image: linear-gradient(to top left, #000 0%, rgba(0,0,0,0.75) 18%, rgba(0,0,0,0.35) 34%, transparent 48%) !important;
+  }
+}
+
+/* */
+@media (min-width: 1150px) {
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+  body.wbn-pg-bug .workspace-leaf-content[data-type="markdown"]::before,
+  body.wbn-pg-host .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+    bottom: 92px !important; height: auto !important;
+  }
+}
